@@ -65,7 +65,6 @@ function SingleProduct(){
   </div>
 </div>
 
-
         </>
     )
 }
