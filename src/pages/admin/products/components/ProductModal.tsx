@@ -1,4 +1,4 @@
-import { ChangeEvent, FormEvent, useEffect, useState } from "react"
+import { type ChangeEvent, type SubmitEvent ,useEffect, useState } from "react"
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks"
 import { fetchCategoryItems, resetStatus } from "../../../../store/adminCategorySlice"
 import { Status } from "../../../../globals/types/type"
@@ -30,14 +30,14 @@ const ProductModal:React.FC<ModalProps> = ({closeModal} : ModalProps)=>{
     const {name,value} = e.target 
     setData({
       ...data, 
-      [name] : name == "productImage" ? e.target.files[0] as File : value 
+      [name] : name == "productImage" ? ( e.target as HTMLInputElement).files?.[0] as File : value 
     })
    }
 
    const {items} = useAppSelector((store)=>store.categories)
    const {status} = useAppSelector((store)=>store.adminProducts)
    const [loading,setLoading] = useState(false)
-    const handleSubmit = (e:FormEvent<HTMLFormElement>)=>{
+    const handleSubmit = (e:SubmitEvent<HTMLFormElement>)=>{
         e.preventDefault()
         setLoading(true)
         try {

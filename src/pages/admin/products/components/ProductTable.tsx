@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react"
-import { IProductAdmin } from "../../../../store/adminProductSlice"
+import {type IProductAdmin } from "../../../../store/adminProductSlice"
 import ProductModal from "./ProductModal"
 import { Link } from "react-router-dom"
 

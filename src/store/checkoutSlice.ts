@@ -1,9 +1,9 @@
-import { createSlice,PayloadAction } from "@reduxjs/toolkit";
-import { IData, IOrder, IOrderItems } from "../pages /checkout/types";
+import { createSlice,type PayloadAction } from "@reduxjs/toolkit";
+import type { IData, IOrder, IOrderItems } from "../pages/checkout/types";
 import { Status } from "../globals/types/type";
-import { AppDispatch } from "./store";
+import { type AppDispatch } from "./store";
 import { APIWITHTOKEN } from "../http";
-import { IOrderDetail, OrderStatus } from "../pages /my-orders-details/types";
+import { type IOrderDetail, OrderStatus } from "../pages/my-orders-details/types";
 
 const initialState:IOrder = {
     status : Status.LOADING, 
@@ -33,14 +33,14 @@ const orderSlice = createSlice({
             // state.items.map((item)=>item.)
             // console.log(state.items,"ST")
             // const data =  state.orderDetails.map((order)=>order.orderId == orderId ? {...order, [order.Order.orderStatus] : OrderStatus.Cancelled} : order)
-            const datas = state.orderDetails.find((order)=>order.orderId === orderId)
+            const datas = state.orderDetails.find((order:any)=>order.orderId === orderId)
             datas ? datas.Order.orderStatus = OrderStatus.Cancelled : ""
             // state.orderDetails = data
            
         }, 
         updateOrderStatusinSlice(state:IOrder,action:PayloadAction<{status:OrderStatus,userId:string,orderId:string}>){
             const {status,orderId} = action.payload 
-            const updateOrder = state.items.map((order)=>order.id == orderId  ? {...order,orderStatus : status} : order)
+            const updateOrder = state.items.map((order:any)=>order.id == orderId  ? {...order,orderStatus : status} : order)
             console.log(updateOrder,"UO")
             state.items = updateOrder
             

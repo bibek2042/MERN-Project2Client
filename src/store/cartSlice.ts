@@ -1,7 +1,7 @@
-import { createSlice,PayloadAction } from "@reduxjs/toolkit";
-import { ICartInitialState, ICartItem, ICartUpdateItem } from "../pages /cart/types";
+import { createSlice,type PayloadAction } from "@reduxjs/toolkit";
+import type { ICartInitialState, ICartItem, ICartUpdateItem } from "../pages/cart/types";
 import { Status } from "../globals/types/type";
-import { AppDispatch } from "./store";
+import { type AppDispatch } from "./store";
 import  { APIWITHTOKEN } from "../http";
 
 

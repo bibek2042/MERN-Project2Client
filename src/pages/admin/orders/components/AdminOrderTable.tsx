@@ -1,10 +1,7 @@
 
 
-import { useCallback, useState } from "react"
-import { IProductAdmin } from "../../../../store/adminProductSlice"
-
 import { Link } from "react-router-dom"
-import { IAdminOrder } from "../../../../store/adminOrderSlice"
+import type { IAdminOrder } from "../../../../store/adminOrderSlice"
 
 
 function AdminOrderTable({orders}:{orders:IAdminOrder[]}){

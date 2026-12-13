@@ -1,5 +1,4 @@
 import { Status } from "../../globals/types/type"
-import { IProduct } from "../product/types"
 
 
 export interface ICartProduct{

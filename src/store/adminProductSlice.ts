@@ -1,9 +1,8 @@
-import { createSlice,PayloadAction } from "@reduxjs/toolkit";
+import { createSlice,type PayloadAction } from "@reduxjs/toolkit";
 import { Status } from "../globals/types/type";
-import { AppDispatch, RootState } from "./store";
+import type { AppDispatch, RootState } from "./store";
 import { API, APIWITHTOKEN } from "../http";
-import { IProduct } from "../pages /admin/products/components/ProductModal";
-import { IProducts } from "../pages /product/types";
+import {type  IProduct } from "../pages/admin/products/components/ProductModal";
 
 
 export interface IProductAdmin{

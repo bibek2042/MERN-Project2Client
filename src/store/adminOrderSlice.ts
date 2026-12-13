@@ -1,8 +1,8 @@
-import { createSlice,PayloadAction } from "@reduxjs/toolkit";
+import { createSlice,type PayloadAction } from "@reduxjs/toolkit";
 import { Status } from "../globals/types/type";
-import { AppDispatch } from "./store";
+import { type AppDispatch } from "./store";
 import { APIWITHTOKEN } from "../http";
-import {IOrderDetail, PaymentMethod, PaymentStatus } from "../pages /my-orders-details/types";
+import {type IOrderDetail, PaymentMethod, PaymentStatus } from "../pages/my-orders-details/types";
 export interface IAdminOrder{
     id : string,
     productQty : number, 

@@ -1,9 +1,8 @@
-import { ChangeEvent, FormEvent, useEffect, useState } from "react"
+import { type ChangeEvent, useEffect, useState } from "react"
 import Navbar from "../../globals/components/Navbar"
 import { useAppDispatch, useAppSelector } from "../../store/hooks"
-import { IData, PaymentMethod } from "./types"
+import { type IData, PaymentMethod } from "./types"
 import { orderItem } from "../../store/checkoutSlice"
-import { Status } from "../../globals/types/type"
 
 
 function Checkout(){
@@ -43,7 +42,7 @@ function Checkout(){
             [name] : value
         })
     }
-    const handleSubmit = async (e:FormEvent<HTMLFormElement>)=>{
+    const handleSubmit = async (e:ChangeEvent<HTMLFormElement>)=>{
         e.preventDefault()
         const productData =  items.length > 0 ? items.map((item)=>{
             return {
